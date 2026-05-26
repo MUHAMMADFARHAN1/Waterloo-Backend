@@ -1,0 +1,56 @@
+reserveTable:
+  post:
+    operationId: ReservationsController_reserveTable
+    summary: Reserve a table
+    description: Creates a new table reservation at a specific shop.
+    parameters: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateReservationDto'
+    responses:
+      '201':
+        description: Table reserved successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationResponseDto'
+      '400':
+        description: Table is not available or shop not found
+    tags:
+      - Reservations
+
+cancelReservation:
+  post:
+    operationId: ReservationsController_cancelReservation
+    summary: Cancel a table reservation
+    description: Cancels an existing table reservation by its ID.
+    parameters:
+      - name: reservationId
+        required: true
+        in: path
+        description: The ID of the reservation to cancel
+        schema:
+          type: number
+        example: 1
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CancelReservationDto'
+    responses:
+      '201':
+        description: Reservation cancelled successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservationResponseDto'
+      '400':
+        description: Cancellation reason is required
+      '404':
+        description: Reservation not found
+    tags:
+      - Reservations

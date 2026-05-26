@@ -1,0 +1,71 @@
+sign-in:
+  post:
+    operationId: AuthController_login
+    summary: Sign in
+    description: Authenticates a user with email and password.
+    parameters: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/LoginDto'
+    responses:
+      '201':
+        description: 'User has signed in successfully'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiResponse'
+      '401':
+        description: 'Invalid credentials'
+    tags:
+      - Auth
+register:
+  post:
+    operationId: AuthController_register
+    summary: Register a new user
+    description: Creates a new user account.
+    parameters: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UserDto'
+    responses:
+      '201':
+        description: 'User has been registered'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiResponse'
+      '400':
+        description: 'Validation error'
+      '409':
+        description: 'Email already in use'
+    tags:
+      - Auth
+sign-out:
+  post:
+    operationId: AuthController_logout
+    summary: Sign out
+    description: Logs the user out.
+    parameters: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/LogoutDto'
+    responses:
+      '200':
+        description: 'User has been signed out'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiResponse'
+      '401':
+        description: 'User not found'
+    tags:
+      - Auth

@@ -1,0 +1,40 @@
+getMenu:
+  get:
+    operationId: MenuController_getMenu
+    summary: Get the coffee menu
+    description: Returns all available coffee menu items with type, size, and price.
+    parameters: []
+    responses:
+      '200':
+        description: Returns available menu items
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuResponseDto'
+    tags:
+      - Menu
+
+download:
+  get:
+    operationId: MenuController_getMenuPdf
+    summary: Download the café menu as a PDF
+    description: >
+      Generates a PDF document listing all available menu items and streams it as a file download.
+      The response Content-Disposition is set to 'attachment; filename="Cafe-Menu.pdf"'.
+      The response body is a valid PDF (begins with the %PDF magic bytes).
+    parameters: []
+    responses:
+      '200':
+        description: PDF file download
+        headers:
+          Content-Disposition:
+            description: 'attachment; filename="Cafe-Menu.pdf"'
+            schema:
+              type: string
+        content:
+          application/pdf:
+            schema:
+              type: string
+              format: binary
+    tags:
+      - Menu

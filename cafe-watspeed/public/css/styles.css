@@ -1,0 +1,171 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  margin-bottom: 30px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+header nav a {
+  text-decoration: none;
+  color: #0066cc;
+  padding: 0 8px;
+}
+
+header nav a:first-child {
+  padding-left: 0;
+}
+
+header nav a:visited {
+  color: #551a8b;
+}
+
+header nav a:hover {
+  color: #004499;
+}
+
+header nav a:active {
+  color: #cc0000;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+input[type='number'] {
+  display: block;
+  margin-top: 5px;
+  padding: 5px;
+  font-size: 1em;
+  width: 200px;
+}
+
+#calculate {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+#calculate:hover {
+  background-color: #45a049;
+}
+
+#result {
+  margin-top: 30px;
+  display: none;
+}
+
+#profit,
+#revenue,
+#expenses {
+  font-weight: bold;
+}
+
+.formula {
+  font-family: monospace;
+  background-color: #f4f4f4;
+  padding: 10px;
+  display: inline-block;
+}
+
+.formula-section ul {
+  line-height: 1.8;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  color: #666;
+  font-size: 0.9em;
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+}
+
+.store-status-page {
+  text-align: center;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.store-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  background-color: #ffffff;
+}
+
+.store-card h2 {
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+
+.status-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.status {
+  margin: 0 auto;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-size: 1.25em;
+  min-width: 180px;
+}
+
+.status.quiet {
+  color: #125b9b;
+  background-color: #e8f1ff;
+}
+
+.status.normal {
+  color: #2f6147;
+  background-color: #edf7ec;
+}
+
+.status.busy {
+  color: #7a1313;
+  background-color: #fdecea;
+}
+
+.status-detail,
+.status-updated {
+  color: #333;
+  margin-top: 8px;
+}
+
+.error-banner {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 18px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}

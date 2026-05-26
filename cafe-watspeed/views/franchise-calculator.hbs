@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Franchise Profit Calculator - Café WatSPEED</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+
+  <body>
+    {{> header }}
+
+    <main>
+      <h1>Franchise Profit Calculator</h1>
+      <p>Use this calculator to estimate the potential profit for your Café WatSPEED franchise.</p>
+
+      <label for="nCustomers">Number of Customers (average per day):</label>
+      <input type="number" id="nCustomers" min="0" />
+
+      <label for="size">Store Size (square feet):</label>
+      <input type="number" id="size" min="0" />
+
+      <label for="cost">Rental Cost (per square foot per year):</label>
+      <input type="number" id="cost" min="0" />
+
+      <button id="calculate">Calculate Profit</button>
+
+      <div id="result">
+        <h2>Estimated Profit</h2>
+        <p>Annual Profit: <span id="profit"></span></p>
+        <p>Annual Revenue: <span id="revenue"></span></p>
+        <p>Annual Expenses: <span id="expenses"></span></p>
+
+        <div class="formula-section">
+          <h3>Formula Used:</h3>
+          <p class="formula">Profit = (nCustomers &times; 365 &times; 5) &minus; (size &times; 2 &times; cost)</p>
+          <p>Where:</p>
+          <ul>
+            <li>nCustomers: Average number of customers per day</li>
+            <li>size: Store size in square feet</li>
+            <li>cost: Rental cost per square foot per year</li>
+            <li>The factor 365 &times; 5 represents: 365 (days) &times; $5 (average spend)</li>
+            <li>The factor 2 &times; cost represents: Overhead is about the same as rental cost (2 &times; rental cost)</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    {{> footer }}
+
+    <script src="/js/franchise-calculator.js"></script>
+  </body>
+
+</html>

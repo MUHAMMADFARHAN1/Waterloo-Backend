@@ -1,0 +1,154 @@
+CoffeeItemDto:
+  type: object
+  properties:
+    type:
+      type: string
+      description: Type of coffee
+      enum:
+        - Regular
+        - Espresso
+        - Americano
+      example: Regular
+    size:
+      type: string
+      description: Size of the coffee
+      enum:
+        - Small
+        - Medium
+        - Large
+      example: Medium
+  required:
+    - type
+    - size
+
+CreateOrderDto:
+  type: object
+  properties:
+    shopId:
+      type: integer
+      description: ID of the shop where this order is placed
+      minimum: 1
+      example: 1
+    items:
+      type: array
+      description: Array of coffee items in the order (1-10 items)
+      minItems: 1
+      maxItems: 10
+      items:
+        $ref: '#/CoffeeItemDto'
+      example:
+        - type: Regular
+          size: Medium
+        - type: Espresso
+          size: Large
+    pickupTime:
+      type: string
+      description: Scheduled pickup time (HH:mm format)
+      example: '10:30'
+  required:
+    - shopId
+    - items
+    - pickupTime
+
+ModifyOrderDto:
+  type: object
+  properties:
+    items:
+      type: array
+      description: Replace entire items array (1-10 items)
+      minItems: 1
+      maxItems: 10
+      items:
+        $ref: '#/CoffeeItemDto'
+      example:
+        - type: Espresso
+          size: Large
+        - type: Americano
+          size: Medium
+    pickupTime:
+      type: string
+      description: Updated pickup time (HH:mm format)
+      example: '11:00'
+
+PostponeOrderDto:
+  type: object
+  properties:
+    newPickupTime:
+      type: string
+      description: New pickup time for the order (HH:mm format)
+      example: '11:30'
+  required:
+    - newPickupTime
+
+OrderResponseDto:
+  type: object
+  properties:
+    id:
+      type: number
+      description: Unique identifier of the order
+      example: 1
+    items:
+      type: array
+      description: List of items in the order
+      items:
+        type: object
+        properties:
+          type:
+            type: string
+            enum:
+              - Regular
+              - Espresso
+              - Americano
+          size:
+            type: string
+            enum:
+              - Small
+              - Medium
+              - Large
+          price:
+            type: number
+      example:
+        - type: Regular
+          size: Medium
+          price: 3
+    pickupTime:
+      type: string
+      description: Scheduled pickup time (HH:mm)
+      example: '10:30'
+    status:
+      type: string
+      description: Current status of the order
+      enum:
+        - ORDERED
+        - PREPARING
+        - READY
+        - CANCELLED
+      example: ORDERED
+
+MenuResponseDto:
+  type: object
+  properties:
+    items:
+      type: array
+      description: List of available menu items
+      items:
+        type: object
+        properties:
+          type:
+            type: string
+            enum:
+              - Regular
+              - Espresso
+              - Americano
+          size:
+            type: string
+            enum:
+              - Small
+              - Medium
+              - Large
+          price:
+            type: number
+      example:
+        - type: Regular
+          size: Medium
+          price: 3

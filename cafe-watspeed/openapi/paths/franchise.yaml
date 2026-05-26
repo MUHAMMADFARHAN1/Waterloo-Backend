@@ -1,0 +1,19 @@
+calculator:
+  get:
+    summary: Renders the franchise profit calculator page
+    description: >
+      Returns an HTML page with a franchise profit calculator.
+      Users can enter the number of expected customers per day, store size in square feet,
+      and rental cost per square foot per year to estimate their annual profit.
+      The calculation uses the formula: Profit = (nCustomers × 365 × 5) − (size × 2 × cost).
+    operationId: FranchiseController_calculator
+    parameters: []
+    responses:
+      '200':
+        description: 'Franchise calculator HTML page successfully rendered'
+        content:
+          text/html:
+            schema:
+              type: string
+    tags:
+      - Franchise

@@ -1,0 +1,84 @@
+openapi: 3.0.0
+info:
+  title: Cafe WatSPEED API
+  description: API documentation for Cafe WatSPEED platform
+  version: '1.0'
+  contact: {}
+paths:
+  /:
+    get:
+      summary: Renders the application home page
+      description: Returns the main HTML landing page for Cafe WatSPEED
+      operationId: AppController_root
+      parameters: []
+      responses:
+        '200':
+          description: 'HTML page successfully rendered'
+          content:
+            text/html:
+              schema:
+                type: string
+      tags:
+        - App
+  /auth/sign-in:
+    $ref: './paths/auth.yaml#/sign-in'
+  /auth/register:
+    $ref: './paths/auth.yaml#/register'
+  /auth/sign-out:
+    $ref: './paths/auth.yaml#/sign-out'
+  /menu:
+    $ref: './paths/menu.yaml#/getMenu'
+  /menu/download:
+    $ref: './paths/menu.yaml#/download'
+  /files/upload:
+    $ref: './paths/files.yaml#/upload'
+  /order/export:
+    $ref: './paths/order.yaml#/exportOrders'
+  /order:
+    $ref: './paths/order.yaml#/createOrder'
+  /order/modify/{orderId}:
+    $ref: './paths/order.yaml#/modifyOrder'
+  /order/modify/{orderId}/items/{itemIndex}:
+    $ref: './paths/order.yaml#/modifyOrderItem'
+  /order/cancel/{orderId}:
+    $ref: './paths/order.yaml#/cancelOrder'
+  /order/postpone/{orderId}:
+    $ref: './paths/order.yaml#/postponeOrder'
+  /reservations/reserve-table:
+    $ref: './paths/reservations.yaml#/reserveTable'
+  /reservations/cancel-table/{reservationId}:
+    $ref: './paths/reservations.yaml#/cancelReservation'
+  /franchise/calculator:
+    $ref: './paths/franchise.yaml#/calculator'
+  /store-status:
+    $ref: './paths/store-status.yaml#/storeStatus'
+tags: []
+servers: []
+components:
+  schemas:
+    LoginDto:
+      $ref: './schemas/auth.yaml#/LoginDto'
+    LogoutDto:
+      $ref: './schemas/auth.yaml#/LogoutDto'
+    UserDto:
+      $ref: './schemas/users.yaml#/UserDto'
+    CoffeeItemDto:
+      $ref: './schemas/order.yaml#/CoffeeItemDto'
+    CreateOrderDto:
+      $ref: './schemas/order.yaml#/CreateOrderDto'
+    ModifyOrderDto:
+      $ref: './schemas/order.yaml#/ModifyOrderDto'
+    PostponeOrderDto:
+      $ref: './schemas/order.yaml#/PostponeOrderDto'
+    OrderResponseDto:
+      $ref: './schemas/order.yaml#/OrderResponseDto'
+    MenuResponseDto:
+      $ref: './schemas/order.yaml#/MenuResponseDto'
+    CreateReservationDto:
+      $ref: './schemas/reservations.yaml#/CreateReservationDto'
+    CancelReservationDto:
+      $ref: './schemas/reservations.yaml#/CancelReservationDto'
+    ReservationResponseDto:
+      $ref: './schemas/reservations.yaml#/ReservationResponseDto'
+    ApiResponse:
+      $ref: './schemas/auth.yaml#/ApiResponse'

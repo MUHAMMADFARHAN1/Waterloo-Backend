@@ -1,0 +1,43 @@
+upload:
+  post:
+    operationId: FileController_uploadFile
+    summary: Upload an image file
+    description: >
+      Accepts a multipart/form-data POST with an image file in a field named "file".
+      Allowed extensions: jpg, jpeg, png, gif (case-insensitive).
+      Saves the file to the ./uploads directory with a unique name in the format
+      {timestamp}-{random}.{ext}. Maximum file size is 2 MB.
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            type: object
+            properties:
+              file:
+                type: string
+                format: binary
+                description: Image file (jpg, jpeg, png, or gif). Max 2 MB.
+            required:
+              - file
+    responses:
+      '201':
+        description: File uploaded and saved successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  example: File uploaded successfully
+                filename:
+                  type: string
+                  description: Unique saved filename in the format {timestamp}-{random}.{ext}
+                  example: 1714123456789-987654321.png
+      '400':
+        description: No file provided, wrong field name, or unsupported file extension
+      '413':
+        description: File exceeds the 2 MB size limit
+    tags:
+      - Files

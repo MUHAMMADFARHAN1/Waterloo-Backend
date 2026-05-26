@@ -1,0 +1,65 @@
+CreateReservationDto:
+  type: object
+  properties:
+    shopId:
+      type: number
+      description: Shop ID where the table is located
+      example: 1
+    tableId:
+      type: number
+      description: Table ID to reserve
+      example: 2
+    customerName:
+      type: string
+      description: Name of the customer making the reservation
+      example: John Doe
+    reservationTime:
+      type: string
+      description: Reservation date and time (ISO 8601)
+      example: '2026-03-29T18:00:00.000Z'
+  required:
+    - shopId
+    - tableId
+    - customerName
+    - reservationTime
+
+CancelReservationDto:
+  type: object
+  properties:
+    reason:
+      type: string
+      description: Reason for cancelling the reservation
+      example: Change of plans
+  required:
+    - reason
+
+ReservationResponseDto:
+  type: object
+  properties:
+    id:
+      type: number
+      description: Reservation ID
+      example: 1
+    shopId:
+      type: number
+      description: Shop ID
+      example: 1
+    tableId:
+      type: number
+      description: Table ID
+      example: 2
+    customerName:
+      type: string
+      description: Customer name
+      example: John Doe
+    reservationTime:
+      type: string
+      description: Reservation time (ISO 8601)
+      example: '2026-03-29T18:00:00.000Z'
+    status:
+      type: string
+      description: Reservation status
+      enum:
+        - CONFIRMED
+        - CANCELLED
+      example: CONFIRMED

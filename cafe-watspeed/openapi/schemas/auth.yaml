@@ -1,0 +1,40 @@
+LoginDto:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      example: testUser@example.com
+    password:
+      type: string
+      minLength: 6
+      writeOnly: true
+      example: password123
+  required:
+    - email
+    - password
+
+LogoutDto:
+  type: object
+  properties:
+    email:
+      type: string
+      format: email
+      example: testUser@example.com
+  required:
+    - email
+
+ApiResponse:
+  type: object
+  properties:
+    status:
+      type: number
+      description: Status code (0 = success)
+      example: 0
+    data:
+      type: string
+      description: Response data
+      example: data
+  required:
+    - status
+    - data

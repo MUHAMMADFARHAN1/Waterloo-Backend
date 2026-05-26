@@ -1,0 +1,22 @@
+storeStatus:
+  get:
+    summary: Renders the store busyness indicator page
+    description: >
+      Returns an HTML page displaying real-time busyness status (quiet, normal, or busy)
+      for each café. Status is streamed live to the page via a WebSocket connection.
+      The busyness level is determined by the number of transactions recorded by the
+      cash-register service in the last 10 minutes:
+        - quiet: 0–2 transactions
+        - normal: 3–5 transactions
+        - busy: 6+ transactions
+    operationId: StoreStatusController_statusPage
+    parameters: []
+    responses:
+      '200':
+        description: Store busyness indicator HTML page successfully rendered
+        content:
+          text/html:
+            schema:
+              type: string
+    tags:
+      - Store Status

@@ -1,0 +1,5 @@
+{
+  "jest.runMode": "watch",
+  "jest.rootPath": "cafe-watspeed",
+  "editor.formatOnSave": true
+}

@@ -1,0 +1,248 @@
+exportOrders:
+  get:
+    operationId: OrderController_exportOrders
+    summary: Export orders as Excel
+    description: >
+      Exports all orders (including cancelled) placed within the date range as an .xlsx file.
+      Returns one row per order item with the following columns:
+      Order Date, Order Time, Order ID, Shop, Status, Pickup Time, Coffee Type, Size, Item Price ($).
+
+      Both dates are inclusive. Same-day export is supported by setting startDate = endDate
+      (endDate is automatically extended to 23:59:59 server-side).
+
+      When productType or productSize filters are active, only matching items appear as rows —
+      the order is still fetched but non-matching items within it are excluded from the sheet.
+
+      The downloaded filename follows the pattern:
+      orders_{startDate}_to_{endDate}_{HHmmssSSS}.xlsx
+      where the timestamp suffix uses local server time and ensures uniqueness across consecutive exports.
+
+      Use ISO 8601 date format: YYYY-MM-DD (e.g. 2026-01-15).
+    parameters:
+      - name: startDate
+        in: query
+        required: true
+        description: 'Start of date range (inclusive). Format: YYYY-MM-DD'
+        schema:
+          type: string
+          format: date
+        example: '2026-04-01'
+      - name: endDate
+        in: query
+        required: true
+        description: >
+          End of date range (inclusive). Format: YYYY-MM-DD.
+          Set equal to startDate for a same-day export.
+        schema:
+          type: string
+          format: date
+        example: '2026-05-31'
+      - name: shopId
+        in: query
+        required: false
+        description: 'Filter to orders placed at this shop. Omit to include all shops.'
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      - name: productType
+        in: query
+        required: false
+        description: >
+          Filter rows to items of this coffee type.
+          Orders containing other types are still fetched but those items are excluded from the sheet.
+        schema:
+          type: string
+          enum:
+            - Regular
+            - Espresso
+            - Americano
+        example: Regular
+      - name: productSize
+        in: query
+        required: false
+        description: >
+          Filter rows to items of this coffee size.
+          Orders containing other sizes are still fetched but those items are excluded from the sheet.
+        schema:
+          type: string
+          enum:
+            - Small
+            - Medium
+            - Large
+        example: Medium
+    responses:
+      '200':
+        description: >
+          Excel file (.xlsx) with one row per order item.
+          Content-Disposition is set to attachment with a unique filename.
+        headers:
+          Content-Disposition:
+            description: 'attachment; filename=orders_{startDate}_to_{endDate}_{HHmmssSSS}.xlsx'
+            schema:
+              type: string
+        content:
+          application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+            schema:
+              type: string
+              format: binary
+      '400':
+        description: Missing or invalid startDate / endDate query params
+    tags:
+      - Order
+
+createOrder:
+  post:
+    operationId: OrderController_createOrder
+    summary: Create a new order
+    description: Creates a new coffee order with one or more items.
+    parameters: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CreateOrderDto'
+    responses:
+      '201':
+        description: Order created successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderResponseDto'
+      '400':
+        description: Invalid input
+    tags:
+      - Order
+
+modifyOrder:
+  patch:
+    operationId: OrderController_modifyOrder
+    summary: Modify an order
+    description: Update order details. Can replace the entire items list and/or update pickup time.
+    parameters:
+      - name: orderId
+        required: true
+        in: path
+        description: The ID of the order to modify
+        schema:
+          type: number
+        example: 1
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ModifyOrderDto'
+    responses:
+      '200':
+        description: Order modified successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderResponseDto'
+      '400':
+        description: Invalid input
+      '404':
+        description: Order not found
+    tags:
+      - Order
+
+modifyOrderItem:
+  patch:
+    operationId: OrderController_modifyOrderItem
+    summary: Modify a specific item in an order
+    description: Update a single item in the order by its index.
+    parameters:
+      - name: orderId
+        required: true
+        in: path
+        description: The ID of the order
+        schema:
+          type: number
+        example: 1
+      - name: itemIndex
+        required: true
+        in: path
+        description: The index of the item to modify (0-based)
+        schema:
+          type: number
+        example: 0
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CoffeeItemDto'
+          example:
+            type: Espresso
+            size: Large
+    responses:
+      '200':
+        description: Item modified successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderResponseDto'
+      '400':
+        description: Invalid item index or invalid coffee type/size
+      '404':
+        description: Order not found
+    tags:
+      - Order
+
+cancelOrder:
+  post:
+    operationId: OrderController_cancelOrder
+    summary: Cancel an order
+    description: Marks an order as cancelled
+    parameters:
+      - name: orderId
+        required: true
+        in: path
+        description: The ID of the order to cancel
+        schema:
+          type: number
+        example: 1
+    responses:
+      '201':
+        description: Order cancelled successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderResponseDto'
+      '404':
+        description: Order not found
+    tags:
+      - Order
+
+postponeOrder:
+  patch:
+    operationId: OrderController_postponeOrder
+    summary: Postpone an order
+    description: Update the pickup time for an existing order
+    parameters:
+      - name: orderId
+        required: true
+        in: path
+        description: The ID of the order to postpone
+        schema:
+          type: number
+        example: 1
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/PostponeOrderDto'
+    responses:
+      '200':
+        description: Order pickup time updated successfully
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderResponseDto'
+      '404':
+        description: Order not found
+    tags:
+      - Order

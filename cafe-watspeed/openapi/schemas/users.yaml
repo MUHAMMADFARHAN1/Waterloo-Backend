@@ -1,0 +1,20 @@
+UserDto:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 2
+      example: Test User
+    email:
+      type: string
+      format: email
+      example: testUser@example.com
+    password:
+      type: string
+      minLength: 6
+      writeOnly: true
+      example: password123
+  required:
+    - name
+    - email
+    - password

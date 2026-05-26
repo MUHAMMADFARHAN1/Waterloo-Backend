@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Café Busyness Indicator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+
+  <body>
+    {{> header }}
+
+    <main class="store-status-page">
+      <h1>Café Busyness Indicator</h1>
+      <p class="hint">The shop names are loaded from the database where available.</p>
+
+      <div class="status-grid">
+        {{#each shops}}
+          <section class="store-card" data-store-id="{{storeId}}">
+            <h2>{{name}}</h2>
+            <div class="status-box">
+              <div id="status-{{storeId}}" class="status quiet">Quiet</div>
+            </div>
+            <div class="status-detail" id="count-{{storeId}}">Transactions: 0</div>
+            <div class="status-updated" id="updated-{{storeId}}">Last updated: --</div>
+            <div id="error-{{storeId}}" class="error-banner hidden"></div>
+          </section>
+        {{/each}}
+      </div>
+    </main>
+
+    {{> footer }}
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/store-status.js"></script>
+  </body>
+
+</html>
